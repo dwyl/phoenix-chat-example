@@ -272,16 +272,14 @@ to get an idea of what to expect.
 In your terminal run the following command to clone the repo:
 
 ```sh
-git clone git@github.com:dwyl/phoenix-chat-example.git
+git clone git@github.com:dwyl/phoenix-chat-example.git && cd phoenix-chat-example
 ```
 
 ### Install the Dependencies
 
-Change into the `phoenix-chat-example` directory
-and install the dependencies with this command:
+Install the dependencies with this command:
 
 ```sh
-cd phoenix-chat-example
 mix setup
 ```
 
@@ -298,7 +296,7 @@ mix phx.server
 
 If you open the app
 [localhost:4000](http://localhost:4000)
-in two more web browsers,
+in two (or more) web browsers,
 you can see the chat messages
 displayed in all of them
 as soon as you hit the <kbd>Enter</kbd> key:
@@ -308,7 +306,7 @@ as soon as you hit the <kbd>Enter</kbd> key:
 <br />
 
 Now that you have confirmed that the _finished_
-phoenix chat app works on your machine,
+phoenix chat app works on your machine, <br />
 it's time to _build_ it from scratch!
 
 Change directory:
@@ -332,23 +330,27 @@ mix phx.new chat --no-mailer --no-dashboard --no-gettext
 ```
 That will create the directory structure and project files. <br />
 
-> We are running the 
+> We run the 
 > [`mix phx.new` command](https://hexdocs.pm/phoenix/Mix.Tasks.Phx.New.html)
 > with the `--no-mailer` `--no-dashboard` `--no-gettext` arguments
 > because we don't want our project
-> to generate mailer files, 
-> to include a `Phoenix.LiveDashboard` 
-> and generate `gettext` files 
-> (for [`i18n`](https://en.wikipedia.org/wiki/Internationalization_and_localization)).
+> to generate mailer files (not sending emails), 
+> to include a `Phoenix.LiveDashboard` (no need for the system dashboard)
+> or generate `gettext` files 
+> (required for 
+> [`i18n`](https://en.wikipedia.org/wiki/Internationalization_and_localization) 
+> localization/translation of the UI).
 
-When asked to "***Fetch and install dependencies***? [Yn]",<br />
+When prompted to "***Fetch and install dependencies***? [Yn]",<br />
 Type <kbd>Y</kbd> in your terminal,
 followed by the <kbd>Enter</kbd> (<kbd>Return</kbd>) key.
 
 You should see: <br />
 ![fetch-and-install-dependencies](https://user-images.githubusercontent.com/194400/34833220-d219221c-f6e6-11e7-88d6-87aa4c3054e4.png)
 
-Change directory into the `chat` directory by running the suggested command:
+Change directory into the `chat` directory
+by running the suggested command:
+
 ```sh
 cd chat
 ```
@@ -361,14 +363,14 @@ mix setup
 
 > _**Note**: at this point there is already an "App"
 it just does not **do** anything (yet) ... <br />
-you **can** run `mix phx.server`
+you **can** run **`mix phx.server`**
 in your terminal - don't worry if you're seeing error <br />
 messages, this is because we haven't created our database yet. <br />
-We will take care of that in [step 6](#6-createconfigure-database)!<br />
+We will take care of that in [step 6](#6-createconfigure-database) below!<br />
 For now, open [http://localhost:4000](http://localhost:4000)
-in your browser <br />
+in your web browser <br />
 and you will see the `default`
-"Welcome to Phoenix" homepage:_ <br />
+"**Peace of mind** ..." homepage:_ <br />
 
 ![welcome-to-phoenix](https://github.com/user-attachments/assets/c8165103-a564-44dd-9361-0b17549c7c6f)
 
@@ -379,9 +381,12 @@ command.
 
 ### Run the Tests
 
+_Before_ we add any of _own_ code to the newly created project,
+we need to ensure all the tests are passing (spoiler: they always pass! ;-).
+
 In your terminal window, run the following command:
 
-```
+```sh
 mix test
 ```
 
@@ -465,7 +470,7 @@ to:
 channel "room:lobby", ChatWeb.RoomChannel
 ```
 
-Check the change [here](https://github.com/dwyl/phoenix-chat-example/blob/0faa7f18ea6d7790e027ace5147cd1740040a75e/lib/chat_web/channels/user_socket.ex#L11).
+Check the change [e0bac29](https://github.com/dwyl/phoenix-chat-example/pull/352/changes/e0bac293f6601f241bc5b6990f89708eb0def07a).
 
 This will ensure that whatever messages that are sent to 
 `"room:lobby"` are routed to our `RoomChannel`.
@@ -476,7 +481,7 @@ But for now, let's narrow down to just one subtopic 😊.
 
 > For more detail on Phoenix Channels,
 (_we highly recommend you_) read:
-https://hexdocs.pm/phoenix/channels.html
+[hexdocs.pm/phoenix/channels](https://hexdocs.pm/phoenix/channels.html
 
 
 <br />
@@ -484,14 +489,15 @@ https://hexdocs.pm/phoenix/channels.html
 ## 3. Update the Template File (UI)
 
 Open the the
-[`/lib/chat_web/controllers/page_html/home.html.heex`](/lib/chat_web/controllers/page_html/home.html.heex)
+[`/lib/chat_web/controllers/page_html/home.html.heex`](lib/chat_web/controllers/page_html/home.html.heex)
 file <br />
-and _copy-paste_ (_or type_) the following code:
+and _replace_ the contents with the following code:
 
 ```html
+<Layouts.app flash={@flash}></Layouts.app>
 <!-- The list of messages will appear here: -->
 <div class="mt-[4rem]">
-  <ul id="msg-list" phx-update="append" class="pa-1"></ul>
+  <ul id="msg-list" phx-update="stream" class="pa-1"></ul>
 </div>
 
 <footer class="bg-slate-800 p-2 h-[3rem] fixed bottom-0 w-full flex justify-center">
@@ -508,7 +514,6 @@ and _copy-paste_ (_or type_) the following code:
     </button>
   </div>
 </footer>
-
 ```
 
 This is the _basic_ form we will use to input Chat messages. <br />

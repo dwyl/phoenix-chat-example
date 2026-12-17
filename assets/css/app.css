@@ -2,6 +2,7 @@
    https://tailwindcss.com/docs/configuration */
 
 @import "tailwindcss" source(none);
+
 @import "phoenix-colocated/chat/colocated.css";
 @source "../css";
 @source "../js";
@@ -103,3 +104,7 @@
 [data-phx-session], [data-phx-teleported-src] { display: contents }
 
 /* This file is for your main application CSS */
+
+  .debug {
+    border: 1px solid red;
+  }

@@ -36,26 +36,25 @@ defmodule ChatWeb.Layouts do
   def app(assigns) do
     ~H"""
     <header class="navbar px-4 sm:px-6 lg:px-8">
-      <div class="flex-1">
-        <a href="/" class="flex-1 flex w-fit items-center gap-2">
-          <img src={~p"/images/logo.svg"} width="36" />
-          <span class="text-sm font-semibold">v{Application.spec(:phoenix, :vsn)}</span>
+      <div class="flex-1 debug">
+        <a href="/" class="debug flex-1 flex w-fit items-center gap-2">
+          <img src={~p"/images/logo.svg"} width="36" class="" />
+          <a href={"https://github.com/phoenixframework/phoenix/blob/v#{Application.spec(:phoenix, :vsn)}/CHANGELOG.md"}
+          class="debug inline btn btn-ghost text-sm font-semibold">v{Application.spec(:phoenix, :vsn)}</a>
         </a>
       </div>
       <div class="flex-none">
         <ul class="flex px-1 space-x-4 items-center">
           <li>
-            <a href="https://phoenixframework.org/" class="btn btn-ghost">Website</a>
-          </li>
-          <li>
-            <a href="https://github.com/phoenixframework/phoenix" class="btn btn-ghost">GitHub</a>
+            <a href="https://github.com/dwyl/phoenix-chat-example" class="btn btn-ghost">GitHub</a>
           </li>
           <li>
             <.theme_toggle />
           </li>
           <li>
-            <a href="https://phoenix.hexdocs.pm/overview.html" class="btn btn-primary">
-              Get Started <span aria-hidden="true">&rarr;</span>
+            <a href="https://phoenix.hexdocs.pm/overview.html"
+            class="bg-green-600 text-white rounded px-3 py-2 w-full font-bold">
+              Login <span aria-hidden="true">&rarr;</span>
             </a>
           </li>
         </ul>
