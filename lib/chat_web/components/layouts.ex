@@ -39,8 +39,10 @@ defmodule ChatWeb.Layouts do
       <div class="flex-1 debug">
         <a href="/" class="debug flex-1 flex w-fit items-center gap-2">
           <img src={~p"/images/logo.svg"} width="36" class="" />
-          <a href={"https://github.com/phoenixframework/phoenix/blob/v#{Application.spec(:phoenix, :vsn)}/CHANGELOG.md"}
-          class="debug inline btn btn-ghost text-sm font-semibold">v{Application.spec(:phoenix, :vsn)}</a>
+          <a
+            href={"https://github.com/phoenixframework/phoenix/blob/v#{Application.spec(:phoenix, :vsn)}/CHANGELOG.md"}
+            class="debug inline btn btn-ghost text-sm font-semibold"
+          >v{Application.spec(:phoenix, :vsn)}</a>
         </a>
       </div>
       <div class="flex-none">
@@ -52,8 +54,10 @@ defmodule ChatWeb.Layouts do
             <.theme_toggle />
           </li>
           <li>
-            <a href="https://phoenix.hexdocs.pm/overview.html"
-            class="bg-green-600 text-white rounded px-3 py-2 w-full font-bold">
+            <a
+              href="https://phoenix.hexdocs.pm/overview.html"
+              class="bg-green-600 text-white rounded px-3 py-2 w-full font-bold"
+            >
               Login <span aria-hidden="true">&rarr;</span>
             </a>
           </li>
