@@ -214,7 +214,7 @@ mix phx.new -v
 You should see:
 
 ```sh
-Phoenix installer v1.8.16
+Phoenix installer v1.8.19
 ```
 
 > **Note**: if your `Phoenix` version is _newer_,
@@ -372,7 +372,7 @@ in your web browser <br />
 and you will see the `default`
 "**Peace of mind** ..." homepage:_ <br />
 
-![welcome-to-phoenix](https://github.com/user-attachments/assets/c8165103-a564-44dd-9361-0b17549c7c6f)
+![welcome-to-phoenix](https://github.com/user-attachments/assets/fdcfdbdd-3b55-4729-88f7-6a28b53184ed)
 
 Shut down the Phoenix server in your terminal
 with the
@@ -452,9 +452,10 @@ in your `assets/js/app.js` file:
 ```
 
 The generator asks us to import the client code in the frontend.
-Let's do that later. For now, open the
+We will do that _later_ (below).<br />
+For now, open the
 `lib/chat_web/endpoint.ex`
-file and follow the instructions.
+file and follow the instructions to add the lines.
 
 After this, open the file called 
 `/lib/chat_web/channels/user_socket.ex` <br >
@@ -472,17 +473,16 @@ channel "room:lobby", ChatWeb.RoomChannel
 
 Check the change [e0bac29](https://github.com/dwyl/phoenix-chat-example/pull/352/changes/e0bac293f6601f241bc5b6990f89708eb0def07a).
 
-This will ensure that whatever messages that are sent to 
+This will ensure that whatever messages are sent to 
 `"room:lobby"` are routed to our `RoomChannel`.
 
 The previous `"room.*` meant that
 any subtopic within `"room"` were routed. 
-But for now, let's narrow down to just one subtopic 😊.
+But for now, let's narrow down to just one _subtopic_ "**lobby**" 😊.
 
 > For more detail on Phoenix Channels,
 (_we highly recommend you_) read:
-[hexdocs.pm/phoenix/channels](https://hexdocs.pm/phoenix/channels.html
-
+[hexdocs.pm/phoenix/channels](https://hexdocs.pm/phoenix/channels.html)
 
 <br />
 
@@ -517,10 +517,11 @@ and _replace_ the contents with the following code:
 ```
 
 This is the _basic_ form we will use to input Chat messages. <br />
-The classes e.g. `w-full` and `items-center`
+The classes e.g: `w-full` and `items-center`
 are [`TailwindCSS`](https://tailwindcss.com/)
 classes to _style_ the form. <br />
-Phoenix includes Tailwind by default so you can get up-and-running
+Phoenix includes `Tailwind` by default
+so you can get up-and-running
 with your App/Idea/"MVP"! <br />
 
 > If you're new to `Tailwind`,
@@ -531,7 +532,7 @@ please see:
 of the **`Tailwind`** classes used,
 please spend 2 mins Googling 
 or searching the official (superb!) docs:
-[tailwindcss.com/docs](https://tailwindcss.com/docs) 
+[tailwindcss.com/**docs**](https://tailwindcss.com/docs) 
 and then if you're still stuck, please
 [open an issue](https://github.com/dwyl/learn-tailwind/issues).
 
