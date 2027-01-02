@@ -383,7 +383,7 @@ it just does not **do** anything (yet) ... <br />
 you **can** run `mix phx.server`
 in your terminal - don't worry if you're seeing error <br />
 messages, this is because we haven't created our database yet. <br />
-We will take care of that in [step 6](#6-createconfigure-database)!<br />
+We will take care of that in [step 6](#6-run-the-ecto-migration-create-the-database-table)!<br />
 For now, open [http://localhost:4000](http://localhost:4000)
 in your browser <br />
 and you will see the `default`
